@@ -95,3 +95,13 @@ main:has(.ritual){padding-top:4px}
 .spread-side.spread-back>img[data-trim]{width:124%;left:-12%;top:50%;transform:translateY(-50%)}
 .deck-return{display:flex;justify-content:center;margin:22px auto}
 .deck-return .btn{min-width:210px;border-radius:999px}
+
+.studio-support{display:flex;justify-content:center;margin:14px auto 0}
+.studio-support a{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:8px 17px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--plum);font:1.09rem/1.25 Spirax,Georgia,serif}
+.studio-support a:hover,.studio-support a:focus-visible{border-color:var(--plum);background:var(--soft)}
+.support-star{color:var(--gold);font-size:1.1rem}
+.votive{position:relative;display:inline-block;width:11px;height:13px;margin:7px 1px 0;background:linear-gradient(90deg,#f3c27e,#fff2c3);border:1px solid #a56a35;border-radius:2px 2px 4px 4px}
+.votive:before{content:"";position:absolute;bottom:100%;left:1px;width:7px;height:9px;background:linear-gradient(135deg,#db7322,#ffdf78);border-radius:80% 0 80% 60%;transform:rotate(-24deg);box-shadow:0 0 7px #f7ae4599}
+.votive:after{content:"";position:absolute;bottom:-2px;left:-4px;width:17px;height:2px;border-radius:50%;background:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.studio-support a:hover .votive:before,.studio-support a:focus-visible .votive:before{animation:candlelight 1.3s ease-in-out infinite alternate}}
+@keyframes candlelight{to{transform:rotate(-13deg) scale(.92,1.08);box-shadow:0 0 10px #f9ad47}}

@@ -139,6 +139,15 @@ function illustratedOptions(){
     return `<button type="button" data-action="choose-spread" data-value="${escape(s.id)}" aria-label="${n} cards · ${escape(s.name)}" title="${escape(s.name)}"><span aria-hidden="true" class="vignette art-${n}"></span>${n} cards</button>`;
   }).join('')+'</div></section>';
 }
+// Only enable tipping once a public payment link is configured.
+const tipUrl='';
+function tipButton(){
+  if(!tipUrl)return '';
+  let url;
+  try{url=new URL(tipUrl)}catch{return ''}
+  if(url.protocol!=='https:'||url.username||url.password)return '';
+  return `<div class="studio-support"><a href="${escape(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="Keep the lights on — leave an optional tip (opens in a new tab)"><span class="votive" aria-hidden="true"></span>Keep the lights on<span class="support-star" aria-hidden="true">✧</span></a></div>`;
+}
 function todayView(){
   const r=data.daily[localDate()],p=r?.cards[0],c=p&&cardById(p.id);
   const art=r?face(p,r.deck,810,true):'<img src="'+escape(cardBackUrl)+'" alt="" width="540" height="810">';
@@ -148,6 +157,7 @@ function todayView(){
     <div class="ritual-stage"><button type="button" class="ritual-card" style="--ratio:${r?pullRatio(p,r.deck):2/3}" data-action="${action}" data-value="${id}" aria-label="${r?'Read '+escape(c.name):'Reveal my card'}">${art}</button></div>
     ${r?`<h2>${escape(c.name)} · ${p.reversed?'Reversed':'Upright'}</h2><p class="ritual-copy">${escape(meaning(p).split('\n\n').slice(-1)[0])}</p>`:''}
     ${button('<span aria-hidden="true">✦</span> '+(r?'Reflect on this card':'Reveal my card'),action,r?r.id:'','reveal-ritual')}
+    ${tipButton()}
     </section><div class="ritual-links">${illustratedOptions()}
     <div class="section-bar"><h2>Go a little deeper</h2>${button('All spreads →','navigate','spreads','text')}</div>
     <div class="quick-grid">${[{name:'Past · Present · Future',id:'timeline'},{name:'Creative unblock',id:'creative'},{name:'Build your own',id:'builder'}].map(s=>`<button class="quick-card" data-action="${s.id==='builder'?'navigate':'choose-spread'}" data-value="${s.id}"><span class="quick-title">${s.name}${icon(s.id==='builder'?'plus':'arrow')}</span></button>`).join('')}</div>
@@ -259,7 +269,7 @@ function readingView(){
  const layout=hasLayout&&readingPresentation==='layout';
  const actions=button(icon('share')+' Share','share',r.id,'secondary','id="reading-share" '+(!isComplete(r)?'disabled':''));
  const toggle=hasLayout?`<div class="reading-view-switch">${button(layout?writtenButtonText(r):'View card layout',layout?'show-written':'show-layout','','secondary small',layout?'id="written-toggle"':'')}</div>`:'';
- return button(`${icon('back')} Journal`,'navigate','journal','text back-link')+head(escape(r.spread),`${formatDate(r.date)} · ${escape(deckLabel(r.deck))}`,actions)+`${r.question?`<p class="reading-question">${escape(r.question)}</p>`:''}${toggle}`+(layout?spreadLayout(r):writtenReading(r))+reflectionView();
+ return button(`${icon('back')} Journal`,'navigate','journal','text back-link')+head(escape(r.spread),`${formatDate(r.date)} · ${escape(deckLabel(r.deck))}`,actions)+`${r.question?`<p class="reading-question">${escape(r.question)}</p>`:''}${toggle}`+(layout?spreadLayout(r):writtenReading(r))+reflectionView()+tipButton();
 }
 function compareView(){const pair=selected.map(id=>data.readings.find(r=>r.id===id)).filter(r=>r&&isComplete(r));if(pair.length!==2)return journalView();const stats=compare(...pair);return button(`${icon('back')} Journal`,'navigate','journal','text back-link')+head('Two perspectives','COMPARE READINGS')+`<div class="notice"><strong>${stats.common.length?'Cards in common: '+stats.common.map(escape).join(', '):'A different set of cards in each reading.'}</strong><br>${stats.samePositions?'The same spread positions make it easier to notice what changed.':'These spreads have different positions. Compare cards and suit counts rather than treating their positions as equivalent.'}</div><div class="comparison-grid">${pair.map((r,j)=>`<section class="panel"><p class="eyebrow">${j?'SECOND':'FIRST'} READING · ${formatDate(r.date)}</p><h2>${escape(r.spread)}</h2>${r.cards.map((p,i)=>`<div class="comparison-entry"><p class="position-label">${i+1} · ${escape(r.positions[i])}</p><h3>${escape(cardById(p.id).name)}</h3><p>${p.reversed?'Reversed':'Upright'} · ${escape(meaning(p))}</p></div>`).join('')}<div class="suit-list">${Object.entries(j?stats.suitsB:stats.suitsA).map(([s,n])=>`<span>${escape(s)} · ${n}</span>`).join('')}</div></section>`).join('')}</div>`;}
 function decksView(){return button(icon('back')+' Back to Tarot Studio','navigate','today','text back-link')+head('Set the mood','YOUR DECK')+`<div class="deck-grid">${themeNames.map(name=>`<article class="panel deck-panel ${data.deck===name?'selected':''}"><div class="deck-preview">${face({id:'major-17',reversed:false},name,288)}</div><h3>${escape(deckLabel(name))}</h3><p>${escape(deckDescriptions[name])}</p>${button(data.deck===name?icon('check')+' Selected':'Choose deck','choose-deck',name,data.deck===name?'full':'secondary full')}</article>`).join('')}</div><p class="quiet-banner">Choose the artwork you prefer. All decks share the same written card meanings, and previous readings keep the deck you originally used.</p><div class="settings-line"><div><h3>Include reversed cards</h3><p>Let cards appear upright or reversed in future draws.</p></div><label class="switch"><input type="checkbox" data-field="reversals" aria-label="Include reversed cards" role="switch" ${data.reversals?'checked':''}></label></div><div class="deck-return">${button('Return to Tarot Studio '+icon('arrow'),'navigate','today')}</div>`;}
