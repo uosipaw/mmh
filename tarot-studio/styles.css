@@ -81,3 +81,10 @@
 
 /* Keep the final controls clear of the fixed mobile navigation without a footer. */
 @media(max-width:600px){main{padding-bottom:calc(86px + env(safe-area-inset-bottom));}}
+
+/* Avoid browser-default blue focus rings on containers and touch interactions. */
+html{-webkit-tap-highlight-color:transparent}
+:where(button,a,input,textarea,select,summary,[role="button"],[tabindex]):focus:not(:focus-visible){outline:none}
+main[tabindex="-1"]:focus,dialog:focus,.reading-grid[tabindex="-1"]:focus,.spread-board[tabindex="-1"]:focus{outline:none}
+input:focus,textarea:focus,select:focus{box-shadow:none}
+summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
