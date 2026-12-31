@@ -1,0 +1,75 @@
+/* Fortune Teller's Garden and Midnight Parlour */
+:root{--paper:#ffe4d7;--surface:#fff3e9;--ink:#501c32;--plum:#941635;--muted:#794157;--line:#d29c91;--soft:#f9cfbf;--gold:#a26425;--green:#50603a;--on:#fff7de;--scene:url(garden.webp);--tile:#ffe0d2;--art3:url(day-3.webp);--art5:url(day-5.webp);--art10:url(day-10.webp)}
+:root[data-light=night]{--paper:#21152e;--surface:#30203d;--ink:#fff0d7;--plum:#f6d18a;--muted:#e2cbe2;--line:#896e80;--soft:#483158;--gold:#f0c175;--green:#ccdbbc;--on:#2e1834;--scene:url(midnight.webp);--tile:#281a33;--art3:url(night-3.webp);--art5:url(night-5.webp);--art10:url(night-10.webp)}
+body{background:radial-gradient(ellipse at top,var(--surface),transparent 70%),var(--paper);min-height:100vh;color:var(--ink)}
+body:before{content:"";display:block;height:clamp(39px,11.9vw,74px);background:url(canopy.webp) center top/100% 100%;mask-image:linear-gradient(black 88%,transparent)}
+[data-light=night] body:before{height:10px;background:none}
+[data-light=night] body{background:radial-gradient(ellipse at 50% 25%,#38234b,transparent 70%),var(--paper)}
+.site-header{min-height:0;height:auto;padding-block:8px;gap:12px}
+.wordmark{color:var(--plum);font-size:1.9rem}
+.wordmark>span{color:var(--gold)}
+.home-link{margin-right:auto}
+.deck-shortcut,.account-open.btn.secondary,#light-switch{border:1px solid var(--line);color:var(--ink);border-radius:30px;min-height:40px;background:transparent}
+#light-switch{width:42px;height:42px;flex:none;font:1.55rem Georgia,serif}
+.moon-phase{font:1.16rem Spirax,serif;color:var(--ink);margin:4px auto 14px}
+.moon-phase:before,.moon-phase:after,.ritual-options h2:before,.ritual-options h2:after{content:"";width:48px;height:1px;background:var(--gold)}
+.nav{border-color:var(--line)}
+.btn:not(.secondary):not(.text),.spread-filter-chip.active,.toast{background:var(--plum);color:var(--on)}
+.btn.secondary,.spread-filter-chip{border-color:var(--line)}
+.btn.secondary:hover,.quick-card:hover,.reading-format label:has(input:checked),.notice,.journal-card.selected,.spread-board,.deck-preview,.library-preview,.spread-position:hover{background:var(--soft);color:var(--ink)}
+.keywords{color:var(--green)}
+input,select,textarea,.icon-btn{background-color:var(--surface);color:var(--ink);border-color:var(--line)}
+#account-dialog{--ink:#382b35;--plum:#452e42;--on:#fff7df;--muted:#674f5c;--surface:#fffdf8;--soft:#eee6dc;--line:#d6c7bc}
+.ritual{text-align:center;max-width:1050px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.ritual-main,.ritual-links{min-width:0}
+.ritual h1{color:var(--ink);font-size:clamp(2rem,6.9vw,2.85rem);line-height:1.15}
+.ritual-stage{position:relative;isolation:isolate;width:100%;aspect-ratio:766/824;margin:0 auto}
+.ritual-stage:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scene) center/100% 100%;mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+.ritual-card{position:absolute;width:45%;aspect-ratio:2/3;left:27.5%;top:17%;padding:0;background:transparent;border:0;border-radius:9px;box-shadow:0 9px 21px #36112045}
+[data-light=night] .ritual-card{top:13%;box-shadow:0 0 30px #e3b4ff77}
+.ritual-card img,.ritual-card .illustrated-card,.ritual-card .card-face{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px;margin:0}
+.ritual-card .card-face{display:flex}
+.ritual-card .illustrated-label{display:none}
+.ritual-copy{margin:10px auto 14px;max-width:39em;text-align:left}
+.btn.reveal-ritual{border-radius:99px;width:80%;font:1.36rem Spirax,Georgia,serif;min-height:48px;padding:10px 15px;box-shadow:0 5px 13px #4c163022}
+[data-light=night] .btn.reveal-ritual{background:linear-gradient(120deg,#ffe7ab,#dba956,#ffe5a3)}
+.ritual-options h2{display:flex;align-items:center;justify-content:center;gap:14px;font-size:1.6rem;margin:0 0 15px}
+.ritual-options>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ritual-options button{background:var(--tile);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:1.2rem Spirax,Georgia,serif;padding:6px 3px 9px}
+.art-3{background-image:var(--art3)}.art-5{background-image:var(--art5)}.art-10{background-image:var(--art10)}
+.vignette{display:block;width:100%;max-width:130px;aspect-ratio:124/80;margin:auto;background-size:contain;background-position:center;background-repeat:no-repeat;mask-image:radial-gradient(ellipse,#000 58%,transparent 82%)}
+.ritual .quick-grid{grid-template-columns:1fr;gap:9px}
+.ritual .quick-card{min-height:48px;padding:12px 16px;width:100%;font:1.23rem Spirax,Georgia,serif;color:var(--ink)}
+.ritual .quick-title{width:100%;display:flex;justify-content:space-between;align-items:center}
+.ritual .quick-card .icon{color:var(--gold)}
+.ritual-date{font-size:.85rem;color:var(--muted);margin-top:20px}
+@media(max-width:850px){.ritual{display:block;max-width:470px}.ritual-links{margin-top:18px}.ritual-options h2{margin-bottom:10px;font-size:1.4rem}.ritual-options button{font-size:1.08rem}.ritual-options>div{gap:8px}.site-header{gap:6px}.wordmark{font-size:1.55rem}}
+@media(max-width:700px){
+.site-header{padding:4px 14px;justify-content:space-between;gap:4px 7px}
+.site-header .wordmark{margin-right:auto;font-size:clamp(1.22rem,5.8vw,1.7rem);gap:4px}
+.site-header .wordmark>span{display:none}
+.site-header .deck-shortcut{font-size:.78rem;padding:6px 10px;gap:4px}
+.site-header .home-link,.site-header .account-open.btn.secondary{display:block;order:4;flex:0 0 auto;margin:0;padding:5px 2px;font-size:.76rem;border:0;min-height:30px;background:transparent;color:var(--muted)}
+.site-header .home-link{margin-right:auto;flex-basis:51%}
+.site-header .account-open.btn.secondary{margin-left:auto}
+.moon-phase{margin:0 auto 7px;font-size:1rem}
+main:has(.ritual){padding-top:4px}
+.ritual-stage{width:calc(100% + 28px);margin-left:-14px}
+.ritual .section-bar h2{font-size:1.3rem}
+.nav{background:var(--surface)}
+}
+@media(prefers-reduced-motion:no-preference){
+.ritual-card[data-action=daily]{animation:floatCard 5s ease-in-out infinite}
+.ritual-card[data-action=open]{animation:unveil .45s ease-out}
+.ritual-options button,.reveal-ritual{transition:transform .2s}
+.ritual-options button:hover,.reveal-ritual:hover{transform:translateY(-3px)}
+[data-light=night] .ritual-stage:after{position:absolute;pointer-events:none;content:"✦";color:#ffe3a0;left:12%;top:15%;text-shadow:0 0 8px gold,16em 6em 5px gold;animation:glimmer 3s ease-in-out infinite}
+}
+@keyframes floatCard{50%{transform:translateY(-5px)}}
+@keyframes unveil{from{transform:perspective(700px) rotateY(85deg)}to{transform:perspective(700px) rotateY(0deg)}}
+@keyframes glimmer{50%{opacity:.18}}
+
+[data-light=night] .preview-card{background:#452e42}
+[data-light=night] .illustrated-label,[data-light=night] .spread-filter-chip:not(.active){color:var(--ink)}
+@media(max-width:700px){.site-header .home-link{flex-basis:52%}.site-header .deck-shortcut{max-width:35%}.site-header .small-star{display:none}}
+@media(max-width:380px){.site-header .wordmark{font-size:1.14rem}.site-header .deck-shortcut{padding:5px 6px}.site-header{padding-inline:9px;column-gap:4px}}

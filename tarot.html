@@ -8,14 +8,15 @@
 <title>Tarot Studio — Your daily ritual</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23452e42'/%3E%3Cpath d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23e5c991'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./tarot-studio/styles.css">
+<link rel="stylesheet" href="./tarot-studio/parlour.css">
 </head>
 <body>
-<header class="site-header"><a class="wordmark" href="#today" data-action="navigate" data-value="today" aria-label="Tarot Studio home"><span aria-hidden="true">✧</span> Tarot Studio</a><a class="header-note home-link" href="./index.html">← Back to MDSN</a><button class="deck-shortcut" data-action="navigate" data-value="decks" aria-label="Choose a deck"><span class="small-star" aria-hidden="true">✦</span><span id="deck-label">Botanical</span></button></header>
+<header class="site-header"><a class="wordmark" href="#today" data-action="navigate" data-value="today" aria-label="Tarot Studio home"><span aria-hidden="true">✧</span> Tarot Studio</a><a class="header-note home-link" href="./index.html">← Back to MDSN</a><button class="deck-shortcut" data-action="navigate" data-value="decks" aria-label="Choose a deck"><span class="small-star" aria-hidden="true">✦</span><span id="deck-label">Botanical</span></button><button type="button" id="light-switch" aria-label="Switch to night mode">☾</button></header>
 <p class="moon-phase" id="moon-phase" hidden><span id="moon-phase-icon" aria-hidden="true"></span><span id="moon-phase-label"></span></p>
 <nav id="navigation" aria-label="Main navigation"></nav>
 <main id="app" tabindex="-1"><p class="loading">Opening your studio…</p></main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
-<script type="module" src="./tarot-studio/app.js"></script>
+<script type="module" src="./tarot-studio/app.js?v=parlour1"></script>
 </body>
 </html>

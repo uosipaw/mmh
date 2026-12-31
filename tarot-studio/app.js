@@ -60,12 +60,48 @@ function orderedSpreadCategories(){
     ...spreadCategories.filter(c=>c.id!=='new-year')
   ]:spreadCategories;
 }
-function seasonalFeature(){
-  if(!isNewYearSeason())return '';
-  const options=presets.filter(s=>s.category==='new-year');
-  return `<section class="new-year-feature" aria-labelledby="new-year-title"><h2 id="new-year-title">New Year’s spreads</h2><div class="new-year-options">${options.map(s=>`<button type="button" class="new-year-card" data-action="choose-spread" data-value="${escape(s.id)}" aria-label="Use ${escape(s.name)}, ${s.positions.length} cards"><span><span class="new-year-count">${s.positions.length} cards</span><span class="new-year-name">${escape(s.name)}</span></span>${icon('arrow')}</button>`).join('')}</div></section>`;
+const lightSwitch=document.querySelector('#light-switch');
+const themeKey='tarot-studio-light';
+function applyLight(mode){
+  const night=mode==='night';
+  document.documentElement.dataset.light=night?'night':'day';
+  document.querySelector('meta[name="theme-color"]').content=night?'#21152e':'#ffe4d7';
+  if(lightSwitch){
+    lightSwitch.textContent=night?'☀':'☾';
+    lightSwitch.title=night?'Switch to day mode':'Switch to night mode';
+    lightSwitch.setAttribute('aria-label',lightSwitch.title);
+  }
 }
-function todayView(){const r=data.daily[localDate()],c=r?cardById(r.cards[0].id):null;return head('Your daily ritual','TODAY',`<p class="muted">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p>`)+seasonalFeature()+`<section class="daily-layout"><div class="card-stage">${r?face(r.cards[0],r.deck):`<button class="card-back" data-action="daily" aria-label="Reveal your daily tarot card"><img src="${escape(cardBackUrl)}" width="540" height="810" alt="Gold star and botanical ornament on a plum tarot card back"></button>`}<span class="stage-caption">${r?'A card to carry with you':'A little space for possibility'}</span></div><div class="daily-copy"><span class="pill">${r?'Your card for today':'One card · A fresh perspective'}</span><h2>${r?escape(c.name):'What will you notice today?'}</h2>${r?`<p class="keywords">${escape(c.keywords)}</p><p class="lead">${escape(meaning(r.cards[0]).split('\n\n').slice(-1)[0])}</p>${button(`Reflect on this card ${icon('arrow')}`,'open',r.id)}`:`<p class="lead">Take a breath. Bring a question, or simply see what meets you here.</p>${button(`Reveal my card ${icon('arrow')}`,'daily')}`}<div class="small-rule"></div><p class="note">${r?'Your card stays with you for the day. Come back whenever you need a moment to reflect.':'Draw once a day. Your card and reflections will be saved in your journal.'}</p></div></section><div class="section-bar"><h2>Go a little deeper</h2>${button('All spreads →','navigate','spreads','text')}</div><div class="quick-grid">${[{name:'Past · Present · Future',copy:'Step back and see the bigger picture.',id:'timeline'},{name:'Creative unblock',copy:'Find the spark and what feeds it.',id:'creative'},{name:'Build your own',copy:'Make space for your own questions.',id:'builder'}].map((s,i)=>`<button class="quick-card" data-action="${i===2?'navigate':'choose-spread'}" data-value="${s.id}"><div class="quick-title"><h3>${s.name}</h3>${icon(i===2?'plus':'spreads')}</div><p>${s.copy}</p></button>`).join('')}</div>`;}
+let preference;
+try{preference=localStorage.getItem(themeKey)}catch{}
+applyLight(preference||((new Date().getHours()>=19||new Date().getHours()<7)?'night':'day'));
+lightSwitch?.addEventListener('click',()=>{
+  const mode=document.documentElement.dataset.light==='night'?'day':'night';
+  applyLight(mode);
+  try{localStorage.setItem(themeKey,mode)}catch{}
+});
+function illustratedOptions(){
+  const seasonal=isNewYearSeason();
+  const options=seasonal?presets.filter(s=>s.category==='new-year'):[3,5,10].map(n=>presets.find(s=>s.category==='general'&&s.positions.length===n));
+  return '<section class="ritual-options"><h2>'+(seasonal?'New Year’s spreads':'Featured spreads')+'</h2><div>'+options.map(s=>{
+    const n=s.positions.length;
+    return `<button type="button" data-action="choose-spread" data-value="${escape(s.id)}" aria-label="${n} cards · ${escape(s.name)}" title="${escape(s.name)}"><span aria-hidden="true" class="vignette art-${n}"></span>${n} cards</button>`;
+  }).join('')+'</div></section>';
+}
+function todayView(){
+  const r=data.daily[localDate()],p=r?.cards[0],c=p&&cardById(p.id);
+  const art=r?face(p,r.deck):'<img src="'+escape(cardBackUrl)+'" alt="" width="540" height="810">';
+  const action=r?'open':'daily',id=r?escape(r.id):'';
+  return `<div class="ritual"><section class="ritual-main">
+    <h1>Your daily ritual</h1>
+    <div class="ritual-stage"><button type="button" class="ritual-card" data-action="${action}" data-value="${id}" aria-label="${r?'Read '+escape(c.name):'Reveal my card'}">${art}</button></div>
+    ${r?`<h2>${escape(c.name)} · ${p.reversed?'Reversed':'Upright'}</h2><p class="ritual-copy">${escape(meaning(p).split('\n\n').slice(-1)[0])}</p>`:''}
+    ${button('<span aria-hidden="true">✦</span> '+(r?'Reflect on this card':'Reveal my card'),action,r?r.id:'','reveal-ritual')}
+    </section><div class="ritual-links">${illustratedOptions()}
+    <div class="section-bar"><h2>Go a little deeper</h2>${button('All spreads →','navigate','spreads','text')}</div>
+    <div class="quick-grid">${[{name:'Past · Present · Future',id:'timeline'},{name:'Creative unblock',id:'creative'},{name:'Build your own',id:'builder'}].map(s=>`<button class="quick-card" data-action="${s.id==='builder'?'navigate':'choose-spread'}" data-value="${s.id}"><span class="quick-title">${s.name}${icon(s.id==='builder'?'plus':'arrow')}</span></button>`).join('')}</div>
+    <p class="ritual-date">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p></div></div>`;
+}
 function allSpreads(){return [...presets,...data.spreads.map(s=>({...s,category:'custom',layout:'grid'}))];}
 function countOptions(spreads){return [...new Set(spreads.map(s=>s.positions.length))].sort((a,b)=>a-b).map(String);}
 function layoutFor(sp){
@@ -193,7 +229,7 @@ function updateMoonPhase(){
   if(!line)return;
   const phase=moonPhase();
   document.querySelector('#moon-phase-icon').textContent=phase.icon;
-  document.querySelector('#moon-phase-label').textContent='Moon phase: '+phase.name;
+  document.querySelector('#moon-phase-label').textContent=phase.name;
   line.hidden=false;
 }
 function checkDay(){updateMoonPhase();if(localDate()!==activeDay){activeDay=localDate();if(view==='today'||view==='spreads')render();}}
