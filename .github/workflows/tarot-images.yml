@@ -1,0 +1,31 @@
+name: Prepare Tarot Studio images
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tarot-images.yml'
+      - 'images/tarot/**'
+permissions:
+  contents: write
+concurrency: tarot-images
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build responsive WebP copies
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y webp
+          node scripts/tarot-images.mjs
+      - name: Save generated copies only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- tarot-studio/optimized
+          git diff --cached --quiet && exit 0
+          git commit -m 'Generate responsive Tarot Studio artwork'
+          git push origin HEAD:main
