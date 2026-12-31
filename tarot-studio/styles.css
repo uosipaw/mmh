@@ -88,3 +88,15 @@ html{-webkit-tap-highlight-color:transparent}
 main[tabindex="-1"]:focus,dialog:focus,.reading-grid[tabindex="-1"]:focus,.spread-board[tabindex="-1"]:focus{outline:none}
 input:focus,textarea:focus,select:focus{box-shadow:none}
 summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+
+/* Tarot Studio typography — locally hosted, open-licensed font files. */
+@font-face{font-family:"Emilys Candy";src:url("../fonts/tarot/emilys-candy.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Spirax";src:url("../fonts/tarot/spirax.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url("../fonts/tarot/nunito-sans.ttf") format("truetype");font-style:normal;font-weight:200 1000;font-display:swap}
+:root{font-family:"Nunito Sans",Arial,Helvetica,sans-serif;font-weight:400}
+h1,.wordmark{font-family:"Emilys Candy",Georgia,serif;font-weight:400;letter-spacing:0}
+h1{line-height:1.2}
+h2,h3,.serif{font-family:"Spirax",Georgia,serif;font-weight:400;letter-spacing:0}
+h2{line-height:1.27}
+h3{line-height:1.3}
+.reading-question{font-family:"Nunito Sans",Arial,Helvetica,sans-serif}
