@@ -53,14 +53,7 @@ export const cards = [
     keywords:`${theme} · ${domain}`,upright:`${u} in ${domain}.`,reversed:`${r} in ${domain}.`
   })))
 ];
-export const presets = [
-  {id:'timeline',name:'Past · Present · Future',positions:['Past influences','Present circumstances','Possible direction']},
-  {id:'decision',name:'A choice to make',positions:['What matters','Option A','Option B','A helpful next step']},
-  {id:'creative',name:'Creative unblock',positions:['The spark','The block','What nourishes it']},
-  {id:'connection',name:'Relationship reflection',positions:['My perspective','What I may be missing','A conversation to have']},
-  {id:'release',name:'Release & welcome',positions:['What to release','What to welcome','My next step']},
-  {id:'cross',name:'Celtic Cross',positions:['Present','Challenge','Foundation','Recent past','Conscious focus','Possible near future','My approach','Environment','Hopes and fears','Possible outcome']}
-];
+export {presets,spreadCategories} from './spread-catalog.js';
 export function localDate(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 }
