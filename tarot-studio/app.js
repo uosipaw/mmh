@@ -2,6 +2,7 @@ import {cards,presets,spreadCategories,localDate,makeReading,meaning,shareText,c
 
 const KEY='tarot-studio-web-v1';
 import { deckCatalog } from './deck-catalog.js';
+import { moonPhase } from './moon-phase.js';
 const defaultDeck='Minimalist Botanical';
 const deckDescriptions={
   'MDSN':'An original illustrated deck by MDSN, offering a personal interpretation of traditional tarot archetypes and symbolism.',
@@ -187,9 +188,17 @@ window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if([
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 // Keep a second open tab from overwriting a more recent journal.
 window.addEventListener('storage',e=>{if(e.key===KEY){load();selected=selected.filter(id=>data.readings.some(r=>r.id===id));if(!dirty)render();else toast('The journal changed in another tab. Your draft is still here.');}});
-function checkDay(){if(localDate()!==activeDay){activeDay=localDate();if(view==='today'||view==='spreads')render();}}
+function updateMoonPhase(){
+  const line=document.querySelector('#moon-phase');
+  if(!line)return;
+  const phase=moonPhase();
+  document.querySelector('#moon-phase-icon').textContent=phase.icon;
+  document.querySelector('#moon-phase-label').textContent='Moon phase: '+phase.name;
+  line.hidden=false;
+}
+function checkDay(){updateMoonPhase();if(localDate()!==activeDay){activeDay=localDate();if(view==='today'||view==='spreads')render();}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkDay();});setInterval(checkDay,30000);
-load();const start=location.hash.slice(1);if(['today','spreads','builder','guide','journal','decks'].includes(start))view=start;render();
+updateMoonPhase();load();const start=location.hash.slice(1);if(['today','spreads','builder','guide','journal','decks'].includes(start))view=start;render();
 
 // Feature-detected agent access reuses the same actions and state as the UI.
 if(document.modelContext?.registerTool){const lifetime=new AbortController();const context=document.modelContext;const tools=[
