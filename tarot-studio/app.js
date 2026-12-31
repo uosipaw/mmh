@@ -4,6 +4,7 @@ const KEY='tarot-studio-web-v1';
 import { deckCatalog } from './deck-catalog.js';
 const defaultDeck='Minimalist Botanical';
 const deckDescriptions={
+  'MDSN':'An original illustrated deck by MDSN, offering a personal interpretation of traditional tarot archetypes and symbolism.',
   'Minimalist Botanical':'A minimalist interpretation of tarot through botanical illustrations, with simple natural imagery that leaves space for your own intuition.',
   'Rider-Waite':'The traditional illustrated tarot deck, rich in symbolism and storytelling. A familiar foundation for learning the cards and exploring their meanings.'
 };
