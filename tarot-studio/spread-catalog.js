@@ -6,6 +6,9 @@
 // https://labyrinthos.co/blogs/learn-tarot-with-labyrinthos-academy/making-tough-choices-a-5-card-tarot-spread-for-decision-making
 // https://labyrinthos.co/blogs/learn-tarot-with-labyrinthos-academy/three-career-tarot-spreads-for-finding-your-path-and-calling
 // https://guncletarot.com/catalogue/creative-projects-spreads/
+// New Year seasonal inspiration: https://labyrinthos.co/blogs/learn-tarot-with-labyrinthos-academy/a-new-years-tarot-spread-lessons-from-the-past-and-looking-ahead
+// https://www.everclear.com/blog/year-end-tarot-spread/
+// https://biddytarot.com/blog/new-year-tarot-spread/
 // Keep ids stable when editing names or positions. Layouts: grid, triangle3,
 // cross5, bridge5, fork5, paired10, celtic.
 
@@ -35,12 +38,61 @@ export const spreadCategories = [
     "name": "Creativity & projects"
   },
   {
+    "id": "new-year",
+    "name": "New Year’s spreads"
+  },
+  {
     "id": "custom",
     "name": "My spreads"
   }
 ];
 
 export const presets = [
+  {
+    "id": "nye-last-page",
+    "category": "new-year",
+    "name": "The last page",
+    "description": "A short farewell to the old year and a gentle beginning to the next.",
+    "positions": [
+      "A moment worth remembering",
+      "Something I can set down tonight",
+      "A small kindness to begin the new year"
+    ],
+    "layout": "grid"
+  },
+  {
+    "id": "nye-across-midnight",
+    "category": "new-year",
+    "name": "Across midnight",
+    "description": "Honor your growth, make peace with what is unfinished, and choose what comes with you.",
+    "positions": [
+      "A part of myself that grew this year",
+      "An expectation I no longer need to meet",
+      "Something unfinished I can make peace with",
+      "What deserves more space in my life",
+      "One promise I can realistically keep"
+    ],
+    "layout": "bridge5"
+  },
+  {
+    "id": "nye-year-of-intention",
+    "category": "new-year",
+    "name": "A year of intention",
+    "description": "Explore the year ahead across the parts of life that matter most, without treating the cards as a fixed forecast.",
+    "positions": [
+      "The experience that shaped me most",
+      "A measure of success I want to rethink",
+      "A resource I already have",
+      "A value to guide the coming year",
+      "A relationship to nurture",
+      "A priority for my work or finances",
+      "A creative curiosity to follow",
+      "How I can care for myself more consistently",
+      "A difficulty I can prepare to meet",
+      "My first practical step"
+    ],
+    "layout": "paired10"
+  },
   {
     "id": "connection",
     "category": "relationships",

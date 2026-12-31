@@ -164,3 +164,14 @@ h3{line-height:1.3}
 .spread-board.layout-triangle3>.spread-tile,.spread-board.layout-cross5>.spread-tile,.spread-board.layout-bridge5>.spread-tile,.spread-board.layout-fork5>.spread-tile{max-width:116px}
 .spread-board.layout-paired10{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:600px){.spread-board.layout-paired10{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;max-width:340px}.spread-board.layout-paired10>.spread-tile{max-width:90px}}
+
+/* Featured seasonal spreads, using the existing warm paper/plum palette. */
+.new-year-feature{margin:0 0 24px;padding:18px;background:#efe5d7;border:1px solid #d9c8b3;border-radius:14px}
+.new-year-feature h2{margin:0 0 14px;color:var(--plum);font-size:1.65rem}
+.new-year-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.new-year-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;text-align:left;color:var(--ink);background:var(--surface);border:1px solid #d6c8b6;border-radius:9px;padding:14px;min-height:78px}
+.new-year-card:hover{border-color:#9b7e61;background:#fffaf1}
+.new-year-name{display:block;font-family:"Spirax",Georgia,serif;font-size:1.25rem;line-height:1.25;margin:3px 0 0}
+.new-year-card .icon{color:var(--plum);flex:none}
+.new-year-count{display:block;font-size:.75rem;line-height:1.25;color:#765e50;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:600px){.new-year-feature{padding:14px;margin-bottom:18px}.new-year-feature h2{font-size:1.5rem;margin-bottom:10px}.new-year-options{grid-template-columns:1fr;gap:7px}.new-year-card{min-height:58px;padding:9px 12px}.new-year-name{font-size:1.15rem}}
