@@ -74,8 +74,8 @@ main:has(.ritual){padding-top:4px}
 @media(max-width:700px){.site-header .home-link{flex-basis:52%}.site-header .deck-shortcut{max-width:35%}.site-header .small-star{display:none}}
 @media(max-width:380px){.site-header .wordmark{font-size:1.14rem}.site-header .deck-shortcut{padding:5px 6px}.site-header{padding-inline:9px;column-gap:4px}}
 
-/* One clipping frame for all decks, regardless of source dimensions. */
-.card-bleed{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:2/3;border-radius:7px;box-shadow:0 8px 24px #311b2425}
+/* Frames follow each illustration, including cropped scan edges. */
+.card-bleed{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:var(--ratio, 2/3);border-radius:7px;box-shadow:0 8px 24px #311b2425}
 .ritual-card,.spread-tile{appearance:none;box-sizing:border-box;min-width:0;min-height:0;padding:0;border:0}
 .ritual-card{overflow:hidden}
 .ritual-card>.illustrated-card,.ritual-card>img,.ritual-card .card-bleed,.spread-front .card-bleed{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
@@ -84,3 +84,14 @@ main:has(.ritual){padding-top:4px}
 .illustrated-card.reversed .card-bleed,.card-bleed.turned{transform:rotate(180deg)}
 /* Retain each scan's intrinsic aspect ratio while hiding printed frame lines. */
 .card-bleed>img[data-trim],.spread-side>img[data-trim]{inset:auto;left:var(--scan-x);top:var(--scan-y);width:var(--scan-w);height:auto;aspect-ratio:auto;max-width:none}
+
+.ritual-card,.spread-tile{aspect-ratio:var(--ratio,2/3)}
+.ritual-card{width:min(45%,calc(68% * var(--ratio)));left:0;right:0;margin-inline:auto}
+.deck-preview{align-items:center}
+.ordered-board{align-items:center}
+.celtic-board .spread-tile{width:calc(25.5% * var(--ratio))}
+.celtic-board .spread-tile-2{width:25.5%;aspect-ratio:1 / var(--ratio)}
+.celtic-board .spread-tile-2 .spread-rotator{width:calc(100% * var(--ratio));height:calc(100% / var(--ratio))}
+.spread-side.spread-back>img[data-trim]{width:124%;left:-12%;top:50%;transform:translateY(-50%)}
+.deck-return{display:flex;justify-content:center;margin:22px auto}
+.deck-return .btn{min-width:210px;border-radius:999px}
