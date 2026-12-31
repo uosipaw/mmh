@@ -43,9 +43,18 @@ function optimizedUrl(path,width){
   const key=webCards[path];
   return assetUrl(key?'./optimized/'+key+'-'+width+'.webp':path);
 }
+// Scan boundaries in a 405-unit coordinate system: left, top, visible width.
+const scanBounds={"strength.jpg":[14,53,361],"justice.jpg":[14,53,366],"death.jpg":[29,52,358],"temperance.jpg":[17,53,360],"judgement.jpg":[21,52,357],"awand.jpg":[14,32,366],"2wand.jpg":[21,56,349],"3wand.jpg":[17,58,362],"4wand.jpg":[25,57,359],"5wand.jpg":[15,59,365],"6wand.jpg":[34,52,351],"7wand.jpg":[24,58,360],"8wand.jpg":[28,52,361],"9wand.jpg":[14,58,363],"10wand.jpg":[18,52,362],"pwand.jpg":[16,32,366],"nwand.jpg":[14,31,361],"qwand.jpg":[14,32,360],"kwand.jpg":[29,31,350],"acup.jpg":[17,32,367],"2cup.jpg":[23,41,356],"3cup.jpg":[14,59,361],"4cup.jpg":[17,57,356],"5cup.jpg":[19,58,364],"6cup.jpg":[20,42,354],"7cup.jpg":[14,59,360],"8cup.jpg":[27,53,353],"9cup.jpg":[25,53,358],"10cup.jpg":[28,41,353],"pcup.jpg":[23,32,365],"ncup.jpg":[18,31,352],"qcup.jpg":[15,32,363],"kcup.jpg":[29,31,362],"aswd.jpg":[19,32,362],"2swd.jpg":[19,52,360],"3swd.jpg":[17,58,371],"4swd.jpg":[26,56,352],"5swd.jpg":[14,58,362],"6swd.jpg":[27,57,353],"7swd.jpg":[17,58,367],"8swd.jpg":[27,57,353],"9swd.jpg":[14,59,361],"10swd.jpg":[25,57,347],"pswd.jpg":[15,32,371],"nswd.jpg":[29,31,362],"qswd.jpg":[22,32,360],"kswd.jpg":[30,31,351],"apent.jpg":[20,32,361],"2pent.jpg":[27,57,359],"3pent.jpg":[18,59,368],"4pent.jpg":[23,57,351],"5pent.jpg":[18,57,360],"6pent.jpg":[19,41,355],"7pent.jpg":[23,54,367],"8pent.jpg":[26,53,358],"9pent.jpg":[17,42,364],"10pent.jpg":[23,42,364],"ppent.jpg":[14,32,362],"npent.jpg":[22,31,356],"qpent.jpg":[14,32,359],"kpent.jpg":[26,31,352],"fool.jpg":[14,32,352],"magician.jpg":[20,51,352],"highpriestess.jpg":[14,54,362],"empress.jpg":[29,51,346],"emperor.jpg":[15,53,364],"hierophant.jpg":[23,52,362],"lovers.jpg":[15,53,369],"chariot.jpg":[14,52,358],"hermit.jpg":[25,51,354],"wheel.jpg":[14,54,363],"hangedman.jpg":[20,53,371],"devil.jpg":[22,52,345],"tower.jpg":[23,53,361],"star.jpg":[22,51,358],"moon.jpg":[14,54,364],"sun.jpg":[25,52,353],"world.jpg":[17,52,363],"back.jpg":[26,56,353]};
+function cardCrop(path){
+  if(!path.includes('/rwdeck/'))return '';
+  const bounds=scanBounds[path.split('/').pop()];
+  if(!bounds)return '';
+  const [x,y,w]=bounds;
+  return ` data-trim="scan" style="--scan-w:${40500/w}%;--scan-x:${-100*x/w}%;--scan-y:${-100*y/(1.5*w)}%"`;
+}
 function cardSource(path,width){
   const fallback=webCards[path]?' data-original="'+escape(assetUrl(path))+'"':'';
-  return 'src="'+escape(optimizedUrl(path,width))+'"'+fallback;
+  return 'src="'+escape(optimizedUrl(path,width))+'"'+fallback+cardCrop(path);
 }
 document.addEventListener('error',event=>{
   const image=event.target;
@@ -72,7 +81,7 @@ function warmSpread(r){
 function face(pull,deck='Botanical',width=810,eager=false) {
   const c=cardById(pull.id),image=deckCatalog[deck]?.images[c.legacyId];
   if(!image) return symbolicFace(pull,deck);
-  return `<div class="illustrated-card ${pull.reversed?'reversed':''}"><img ${cardSource(image,width)} alt="${escape(c.name)}${pull.reversed?', reversed':''}" loading="${eager?'eager':'lazy'}" decoding="async" width="400" height="600"><span class="illustrated-label">${escape(c.name)} · ${pull.reversed?'Reversed':'Upright'}</span></div>`;
+  return `<div class="illustrated-card ${pull.reversed?'reversed':''}"><span class="card-bleed"><img ${cardSource(image,width)} alt="${escape(c.name)}${pull.reversed?', reversed':''}" loading="${eager?'eager':'lazy'}" decoding="async" width="400" height="600"></span><span class="illustrated-label">${escape(c.name)} · ${pull.reversed?'Reversed':'Upright'}</span></div>`;
 }
 
 function head(title,eyebrow,action=''){return `<div class="page-heading"><div>${eyebrow?`<p class="eyebrow">${eyebrow}</p>`:''}<h1>${title}</h1></div>${action}</div>`;}
@@ -185,7 +194,7 @@ function cardBackFor(deck){const back=deckCatalog[deck]?.back;return back?cardSo
 function isCeltic(r){return r.cards.length===10&&(r.layoutType==='celtic'||r.layoutId==='cross'||(!r.layoutId&&r.spread==='Celtic Cross'&&r.positions.every((p,i)=>p===presets.find(s=>s.id==='cross').positions[i])));}
 function spreadFront(pull,deck){
   const c=cardById(pull.id),image=deckCatalog[deck]?.images[c.legacyId];
-  return image?`<img class="spread-face-image ${pull.reversed?'is-reversed':''}" ${cardSource(image,288)} alt="" decoding="async">`:`<span class="spread-symbolic ${pull.reversed?'is-reversed':''}"><span>${c.symbol}</span><small>${escape(c.name)}</small></span>`;
+  return image?`<span class="card-bleed ${pull.reversed?'turned':''}"><img class="spread-face-image" ${cardSource(image,288)} alt="" decoding="async"></span>`:`<span class="spread-symbolic ${pull.reversed?'is-reversed':''}"><span>${c.symbol}</span><small>${escape(c.name)}</small></span>`;
 }
 function spreadTapLabel(r,i){
   const position=`Position ${i+1}: ${r.positions[i]}`;

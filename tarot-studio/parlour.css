@@ -73,3 +73,14 @@ main:has(.ritual){padding-top:4px}
 [data-light=night] .illustrated-label,[data-light=night] .spread-filter-chip:not(.active){color:var(--ink)}
 @media(max-width:700px){.site-header .home-link{flex-basis:52%}.site-header .deck-shortcut{max-width:35%}.site-header .small-star{display:none}}
 @media(max-width:380px){.site-header .wordmark{font-size:1.14rem}.site-header .deck-shortcut{padding:5px 6px}.site-header{padding-inline:9px;column-gap:4px}}
+
+/* One clipping frame for all decks, regardless of source dimensions. */
+.card-bleed{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:2/3;border-radius:7px;box-shadow:0 8px 24px #311b2425}
+.ritual-card,.spread-tile{appearance:none;box-sizing:border-box;min-width:0;min-height:0;padding:0;border:0}
+.ritual-card{overflow:hidden}
+.ritual-card>.illustrated-card,.ritual-card>img,.ritual-card .card-bleed,.spread-front .card-bleed{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+.ritual-card>img,.card-bleed>img,.spread-side>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.illustrated-card.reversed .card-bleed img{transform:none}
+.illustrated-card.reversed .card-bleed,.card-bleed.turned{transform:rotate(180deg)}
+/* Retain each scan's intrinsic aspect ratio while hiding printed frame lines. */
+.card-bleed>img[data-trim],.spread-side>img[data-trim]{inset:auto;left:var(--scan-x);top:var(--scan-y);width:var(--scan-w);height:auto;aspect-ratio:auto;max-width:none}
