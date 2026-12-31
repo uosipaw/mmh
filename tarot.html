@@ -7,6 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Tarot Studio — Your daily ritual</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23452e42'/%3E%3Cpath d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23e5c991'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="./tarot-studio/card-back.webp" fetchpriority="high">
+<link rel="modulepreload" href="./tarot-studio/engine.js">
+<link rel="modulepreload" href="./tarot-studio/deck-catalog.js">
+<link rel="modulepreload" href="./tarot-studio/web-cards.js">
 <link rel="stylesheet" href="./tarot-studio/styles.css">
 <link rel="stylesheet" href="./tarot-studio/parlour.css">
 </head>
@@ -17,6 +21,6 @@
 <main id="app" tabindex="-1"><p class="loading">Opening your studio…</p></main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
-<script type="module" src="./tarot-studio/app.js?v=parlour1"></script>
+<script type="module" src="./tarot-studio/app.js?v=lightcards1"></script>
 </body>
 </html>
